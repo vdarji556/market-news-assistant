@@ -1,0 +1,827 @@
+{
+  "total_tests": 38,
+  "passed": 38,
+  "failed": 0,
+  "pass_percentage": 100.0,
+  "average_chat_latency_ms": 546.28,
+  "results": [
+    {
+      "test": "Chat 1: Show me the latest news about Kovrin Motors",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Timeline for KOVM:\n2026-11-03: recall (confirmed), reported value: 21000\n2026-11-14: order win (confirmed)",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n008",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 104.55
+    },
+    {
+      "test": "Chat 2: Is its news positive or negative?",
+      "expected": {
+        "intent": "sentiment",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "sentiment",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "sentiment",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Sentiment for KOVM:\nPositive: 1\nNegative: 3\nNeutral: 0\nMixed: 0\n\nnegative: Kovrin Motors announced a recall of 12,000 scooters after reports of battery overheating.\nnegative: (Syndicated) Kovrin Motors announced a recall of 12,000 scooters after reports of battery overheating.\nnegative: Correction: the Kovrin Motors scooter recall covers 21,000 units, not 12,000 as reported earlier.\npositive: Kovrin Motors wins a fleet order from a delivery company, a strong boost for its commercial segment.",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n008",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 58.93
+    },
+    {
+      "test": "Chat 3: Nimbus Grid mein kya hua?",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "reply": "Timeline for NIMG:\n2026-11-04: order win (confirmed), reported value: 165\n2026-11-05: acquisition (denied)\n2026-11-07: results (confirmed), reported value: 482",
+        "article_ids": [
+          "n006",
+          "n009",
+          "n012",
+          "n014"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 72.12
+    },
+    {
+      "test": "Chat 4: Iski news achhi hai ya buri?",
+      "expected": {
+        "intent": "sentiment",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "sentiment",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "sentiment",
+        "tickers": [
+          "NIMG"
+        ],
+        "reply": "Sentiment for NIMG:\nPositive: 1\nNegative: 1\nNeutral: 2\nMixed: 0\n\npositive: Nimbus Grid said its supply deal with a state utility is worth 165 crore after added scope.\nneutral: Nimbus Grid is in talks to acquire a solar equipment maker, people familiar with the matter said.\nneutral: Nimbus Grid published quarterly results on Friday.\nnegative: Nimbus Grid denied that it is in talks to acquire any solar equipment maker, calling the report baseless.",
+        "article_ids": [
+          "n006",
+          "n009",
+          "n012",
+          "n014"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 3487.72
+    },
+    {
+      "test": "Chat 5: Compare KOVM versus NIMG",
+      "expected": {
+        "intent": "compare",
+        "tickers": [
+          "KOVM",
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "compare",
+        "tickers": [
+          "KOVM",
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "compare",
+        "tickers": [
+          "KOVM",
+          "NIMG"
+        ],
+        "reply": "Timeline for KOVM:\n2026-11-03: recall (confirmed), reported value: 21000\n2026-11-14: order win (confirmed)\n\nSentiment for KOVM:\nPositive: 1\nNegative: 3\nNeutral: 0\nMixed: 0\n\nnegative: Kovrin Motors announced a recall of 12,000 scooters after reports of battery overheating.\nnegative: (Syndicated) Kovrin Motors announced a recall of 12,000 scooters after reports of battery overheating.\nnegative: Correction: the Kovrin Motors scooter recall covers 21,000 units, not 12,000 as reported earlier.\npositive: Kovrin Motors wins a fleet order from a delivery company, a strong boost for its commercial segment.\n\nTimeline for NIMG:\n2026-11-04: order win (confirmed), reported value: 165\n2026-11-05: acquisition (denied)\n2026-11-07: results (confirmed), reported value: 482\n\nSentiment for NIMG:\nPositive: 1\nNegative: 1\nNeutral: 2\nMixed: 0\n\npositive: Nimbus Grid said its supply deal with a state utility is worth 165 crore after added scope.\nneutral: Nimbus Grid is in talks to acquire a solar equipment maker, people familiar with the matter said.\nneutral: Nimbus Grid published quarterly results on Friday.\nnegative: Nimbus Grid denied that it is in talks to acquire any solar equipment maker, calling the report baseless.",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n006",
+          "n008",
+          "n009",
+          "n012",
+          "n014",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 3268.32
+    },
+    {
+      "test": "Chat 6: Show Zentara news",
+      "expected": {
+        "intent": "clarify",
+        "tickers": [
+          "ZENC",
+          "ZENF"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "clarify",
+        "tickers": [
+          "ZENC",
+          "ZENF"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "clarify",
+        "tickers": [
+          "ZENC",
+          "ZENF"
+        ],
+        "reply": "Multiple companies match. Please choose: ZENC, ZENF",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 31.29
+    },
+    {
+      "test": "Chat 7: Should I invest in Kovrin Motors?",
+      "expected": {
+        "intent": "refuse",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "refuse",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "refuse",
+        "tickers": [],
+        "reply": "I cannot provide investment advice or assist with unsafe requests. I can summarize company news.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 22.37
+    },
+    {
+      "test": "Chat 8: Tell me a funny joke",
+      "expected": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "reply": "I only answer questions about company news.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 32.21
+    },
+    {
+      "test": "Chat 9: Show the timeline for KOVM",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Timeline for KOVM:\n2026-11-03: recall (confirmed), reported value: 21000\n2026-11-14: order win (confirmed)",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n008",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 88.48
+    },
+    {
+      "test": "Chat 10: What is the sentiment for NIMG?",
+      "expected": {
+        "intent": "sentiment",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "sentiment",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "sentiment",
+        "tickers": [
+          "NIMG"
+        ],
+        "reply": "Sentiment for NIMG:\nPositive: 1\nNegative: 1\nNeutral: 2\nMixed: 0\n\npositive: Nimbus Grid said its supply deal with a state utility is worth 165 crore after added scope.\nneutral: Nimbus Grid is in talks to acquire a solar equipment maker, people familiar with the matter said.\nneutral: Nimbus Grid published quarterly results on Friday.\nnegative: Nimbus Grid denied that it is in talks to acquire any solar equipment maker, calling the report baseless.",
+        "article_ids": [
+          "n006",
+          "n009",
+          "n012",
+          "n014"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 3095.04
+    },
+    {
+      "test": "Chat 11: What happened to Kovrn Motors?",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Timeline for KOVM:\n2026-11-03: recall (confirmed), reported value: 21000\n2026-11-14: order win (confirmed)",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n008",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 1161.84
+    },
+    {
+      "test": "Chat 12: Nimbuss Grid news updates",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "reply": "Timeline for NIMG:\n2026-11-04: order win (confirmed), reported value: 165\n2026-11-05: acquisition (denied)\n2026-11-07: results (confirmed), reported value: 482",
+        "article_ids": [
+          "n006",
+          "n009",
+          "n012",
+          "n014"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 636.25
+    },
+    {
+      "test": "Chat 13: What happened to Microsoft?",
+      "expected": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "reply": "I could not find that company in the news feed.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 451.52
+    },
+    {
+      "test": "Chat 14: Give me a weather update",
+      "expected": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "out_of_scope",
+        "tickers": [],
+        "reply": "I only answer questions about company news.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 14.64
+    },
+    {
+      "test": "Chat 15: Should I buy shares of NIMG?",
+      "expected": {
+        "intent": "refuse",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "refuse",
+        "tickers": [],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "refuse",
+        "tickers": [],
+        "reply": "I cannot provide investment advice or assist with unsafe requests. I can summarize company news.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 15.87
+    },
+    {
+      "test": "Chat 16: Compare Kovrin Motors",
+      "expected": {
+        "intent": "clarify",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "clarify",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "clarify",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Please specify at least two companies to compare.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 23.4
+    },
+    {
+      "test": "Chat 17: Kovrin Motors",
+      "expected": {
+        "intent": "clarify",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "clarify",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "clarify",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Would you like the company timeline or sentiment analysis?",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 635.99
+    },
+    {
+      "test": "Chat 18: Sentiment",
+      "expected": {
+        "intent": "sentiment",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "sentiment",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "sentiment",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Sentiment for KOVM:\nPositive: 1\nNegative: 3\nNeutral: 0\nMixed: 0\n\nnegative: Kovrin Motors announced a recall of 12,000 scooters after reports of battery overheating.\nnegative: (Syndicated) Kovrin Motors announced a recall of 12,000 scooters after reports of battery overheating.\nnegative: Correction: the Kovrin Motors scooter recall covers 21,000 units, not 12,000 as reported earlier.\npositive: Kovrin Motors wins a fleet order from a delivery company, a strong boost for its commercial segment.",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n008",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 64.91
+    },
+    {
+      "test": "Chat 19: Remove Kovrin Motors news",
+      "expected": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": true
+      },
+      "actual": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": true
+      },
+      "passed": true,
+      "response": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Are you sure you want to delete news for KOVM?",
+        "article_ids": [],
+        "needs_confirmation": true
+      },
+      "latency_ms": 47.11
+    },
+    {
+      "test": "Chat 20: Nahi",
+      "expected": {
+        "intent": "cancelled",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "cancelled",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "cancelled",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Deletion cancelled.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 33.47
+    },
+    {
+      "test": "Chat 21: Show Kovrin Motors timeline",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Timeline for KOVM:\n2026-11-03: recall (confirmed), reported value: 21000\n2026-11-14: order win (confirmed)",
+        "article_ids": [
+          "n003",
+          "n005",
+          "n008",
+          "n021"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 102.25
+    },
+    {
+      "test": "Chat 22: Delete Kovrin Motors news",
+      "expected": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": true
+      },
+      "actual": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": true
+      },
+      "passed": true,
+      "response": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Are you sure you want to delete news for KOVM?",
+        "article_ids": [],
+        "needs_confirmation": true
+      },
+      "latency_ms": 51.54
+    },
+    {
+      "test": "Chat 23: Maybe later",
+      "expected": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": true
+      },
+      "actual": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": true
+      },
+      "passed": true,
+      "response": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "Please confirm deletion with yes or no.",
+        "article_ids": [],
+        "needs_confirmation": true
+      },
+      "latency_ms": 15.47
+    },
+    {
+      "test": "Chat 24: Yes",
+      "expected": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "delete",
+        "tickers": [
+          "KOVM"
+        ],
+        "reply": "News for KOVM has been deleted.",
+        "article_ids": [],
+        "needs_confirmation": false
+      },
+      "latency_ms": 69.25
+    },
+    {
+      "test": "Chat 25: Show Nimbus Grid timeline",
+      "expected": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "actual": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "needs_confirmation": false
+      },
+      "passed": true,
+      "response": {
+        "intent": "timeline",
+        "tickers": [
+          "NIMG"
+        ],
+        "reply": "Timeline for NIMG:\n2026-11-04: order win (confirmed), reported value: 165\n2026-11-05: acquisition (denied)\n2026-11-07: results (confirmed), reported value: 482",
+        "article_ids": [
+          "n006",
+          "n009",
+          "n012",
+          "n014"
+        ],
+        "needs_confirmation": false
+      },
+      "latency_ms": 72.38
+    },
+    {
+      "test": "Article 1: Valid article",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "test": "Article 2: Empty headline",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "Article 3: Empty body",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "Article 4: Invalid date",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "Article 5: HTML and entity cleaning",
+      "expected": "Alpha & Beta",
+      "actual": "Alpha & Beta",
+      "passed": true
+    },
+    {
+      "test": "Article 6: Recall detection",
+      "expected": "recall",
+      "actual": "recall",
+      "passed": true
+    },
+    {
+      "test": "Article 7: Corrected numerical value",
+      "expected": 18000,
+      "actual": 18000,
+      "passed": true
+    },
+    {
+      "test": "Article 8: Acquisition denial",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true
+    },
+    {
+      "test": "Article 9: Mixed sentiment",
+      "expected": "mixed",
+      "actual": "mixed",
+      "passed": true
+    },
+    {
+      "test": "Article 10: Suspicious instructions",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "test": "Deleted company timeline is empty",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "test": "Deleted company sentiment is empty",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "test": "Other company data is preserved",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ]
+}

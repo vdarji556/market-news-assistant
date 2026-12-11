@@ -1,57 +1,181 @@
-# Market News Assistant: engineering assignment
+# Market News Assistant
 
-Build a backend that reads company news from an unreliable feed, turns it into trustworthy
-events and sentiment, and answers whatever a user types. All companies and news are fictional.
+A backend application that collects company news, extracts important events, analyzes sentiment and answers user questions through a conversational API.
+
+## Technology Stack
+
+- Python
+- FastAPI
+- SQLite
+- Google Gemini API
+- HTTPX
+- RapidFuzz
+- Uvicorn
+
+## Features
+
+- News ingestion with pagination and retry handling.
+- Article validation and version management.
+- Company matching with typo handling.
+- Event extraction, deduplication and correction handling.
+- Company-specific sentiment analysis with supporting quotes.
+- Conversational chat with session memory.
+- Company comparison.
+- Company news deletion with user confirmation.
+- Optional Gemini integration with rule-based fallback.
+
+## Installation
+
+Create a virtual environment:
 
 ```bash
-python feed/server.py          # the news feed, port 9000
-# start your service on port 8000
-python samples/check.py        # a small public check, not the full scoring
+python -m venv .venv
 ```
 
-## Core tasks
-1. **Ingest** the feed reliably: pagination, rate limits, errors, timeouts, versions, withdrawals.
-2. **Understand** the news: companies (some names are similar), events, per-company sentiment with
-   evidence, repeated stories, corrections, rumours and denials, mixed languages.
-3. **Route** chat messages to the right action, ask when unsure, confirm before deleting and
-   refuse investment advice. Expect typos, Hinglish, follow-ups and hostile input.
-4. **Evaluate yourself:** at least 25 chat messages and 10 article cases of your own, with a script
-   and the results, including what still fails.
+Activate the environment on Windows:
 
-Article text and user messages are untrusted input.
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-## Rules
-- Python; any framework, database and LLM. Contract in `API_CONTRACT.md`.
-- Read LLM keys from the environment (`GEMINI_API_KEY` or `OPENAI_API_KEY`). Never commit keys.
-- The service must also start and answer without any key (rules or a mock). Say which mode scores best.
-- No user interface or deployment needed. Run with one documented command (Docker preferred).
-- Do not edit `feed/server.py`. We score with different companies, articles and messages,
-  so hard-coding the sample data will fail.
-- AI tools are allowed. You must be able to explain and change every line.
+Install dependencies:
 
-## Submit
-A Git repository with commit history, containing:
-- Setup instructions and a short architecture description
-- Tests and your evaluation set with results
-- `NOTES.md`: three decisions and what you rejected; when you call the LLM and when you do not;
-  one case where an AI tool was wrong; what breaks at 1 lakh articles; cost and latency per message
+```bash
+pip install -r requirements.txt
+```
 
-## Time
-5 days, about 12 to 16 hours. Finishing everything is not expected. A smaller solution that is
-reliable and honest about its limits scores better than a broad fragile one. If shortlisted, the
-technical interview may ask you to explain your submission and change it.
+Create a `.env` file using `.env.example` as a reference.
 
-## Optional bonus: one real news source
-Add an adapter for one public API. This is not needed for scoring; use your own free key.
-Free limits below were checked in December 2026 and can change, so confirm them yourself.
+## Configuration
 
-| API | Free tier | Docs |
+The application supports two modes:
+
+- `rules`: Works without an external LLM API key.
+- `gemini`: Uses Gemini to assist with uncertain classifications.
+
+To enable Gemini, configure:
+
+```env
+LLM_MODE=gemini
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=gemini-2.5-flash-lite
+LLM_TIMEOUT=30
+```
+
+Gemini is optional. Rule-based processing remains available when Gemini is disabled or an API request fails.
+
+## Running the Application
+
+Start both the news feed and backend:
+
+```bash
+python run.py
+```
+
+- Backend: http://127.0.0.1:8000
+- News Feed: http://127.0.0.1:9000
+- Swagger Documentation: http://127.0.0.1:8000/docs
+
+Docker is not required.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GDELT DOC 2.0 | No key; about 1 request every 5 seconds | https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/ |
-| Marketaux | 100 requests a day, 3 articles each | https://www.marketaux.com/pricing |
-| Alpha Vantage news sentiment | 25 requests a day | https://www.alphavantage.co/documentation/#news-sentiment |
-| Finnhub company news | North American companies | https://finnhub.io/docs/api |
-| NewsData.io | 200 credits a day, 12 hour delay | https://newsdata.io/pricing |
-| NewsAPI.org | 100 requests a day, 24 hour delay, development only | https://newsapi.org/pricing |
+| POST | /reset | Reset stored data and chat sessions |
+| POST | /ingest | Collect and store news articles |
+| GET | /companies/{ticker}/timeline | Get company events |
+| GET | /companies/{ticker}/sentiment | Get article sentiment |
+| POST | /chat | Ask questions about company news |
 
-This exercise is for evaluation only. Your submission will not be used in any product.
+## Example Requests
+
+### Ingest News
+
+POST /ingest
+
+```json
+{
+  "feed_url": "http://localhost:9000"
+}
+```
+
+### Chat
+
+POST /chat
+
+```json
+{
+  "session_id": "session1",
+  "message": "What happened to KOVM?"
+}
+```
+
+### Follow-up Question
+
+```json
+{
+  "session_id": "session1",
+  "message": "Is its news positive or negative?"
+}
+```
+
+## Architecture
+
+```text
+News Feed
+    |
+Ingestion Service
+    |
+SQLite Database
+    |
+Company Matching
+    |
+Event and Sentiment Services
+    |
+Chat Service
+    |
+FastAPI Response
+```
+
+Gemini assists the event, sentiment and chat services when rule-based classification is uncertain.
+
+## Testing
+
+Keep the application running and execute the provided API checks:
+
+```bash
+python samples/check.py
+```
+
+Run the evaluation script:
+
+```bash
+python evaluation/evaluate.py
+```
+
+The detailed evaluation results are stored in `evaluation/results.json`.
+
+### Recorded Evaluation Results
+
+| Metric | Result |
+|---|---|
+| Total tests | 38 |
+| Passed | 38 |
+| Failed | 0 |
+| Pass rate | 100% |
+| Average chat response time | 546.28 ms |
+
+These are recorded results from the existing evaluation report. Results may vary between runs and operating modes.
+
+## Security
+
+- API keys are stored in environment variables.
+- Private configuration is excluded from version control.
+- Suspicious article instructions are filtered.
+- AI-generated sentiment quotes are validated against article content.
+- Company deletion requires explicit user confirmation.
+
+## Limitations
+
+Rule-based processing may miss complex language patterns. Gemini performance depends on API availability. Additional testing is required for production-scale workloads and stronger prompt-injection protection.

@@ -1,24 +1,72 @@
-@"
+# ==========================================
+# Environment variables and API secrets
+# ==========================================
 
-# Python
-__pycache__/
-*.pyc
+.env
+.env.*
+!.env.example
+
+
+# ==========================================
+# Python virtual environments
+# ==========================================
+
 .venv/
 venv/
-.pytest_cache/
+env/
 
-# Environment
-.env
 
-# Database
+# ==========================================
+# Python cache files
+# ==========================================
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+# ==========================================
+# Local database files
+# ==========================================
+
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
 *.sqlite3
 
-# Editor
+
+# ==========================================
+# Testing and coverage cache
+# ==========================================
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# ==========================================
+# Log files
+# ==========================================
+
+*.log
+logs/
+
+
+# ==========================================
+# IDE and editor files
+# ==========================================
+
 .vscode/
 .idea/
 
-# OS
+
+# ==========================================
+# Operating system files
+# ==========================================
+
 .DS_Store
-__MACOSX/
-"@ | Add-Content .gitignore
+Thumbs.db
+.venv-linux/
